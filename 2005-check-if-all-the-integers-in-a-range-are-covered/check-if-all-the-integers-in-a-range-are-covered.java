@@ -1,16 +1,14 @@
 class Solution {
     public boolean isCovered(int[][] ranges, int left, int right) {
-        boolean[] covered = new boolean[51];
-        for (int[] range : ranges) {
-            for (int i = range[0]; i <= range[1]; i++) {
-                covered[i] = true;
+        int c=0;
+        for(int i=left;i<=right;i++){
+            for(int a[]:ranges){
+                if((i>=a[0] && i<=a[1])) {
+                    c++;
+                    break;
+                }
             }
         }
-        for (int i = left; i <= right; i++) {
-            if (!covered[i]) {
-                return false;
-            }
-        }
-        return true;
+        return c==right-left+1;
     }
 }
